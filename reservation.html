@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホ表示を最適化するための設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>予約ページ</title>
+
+  <!-- CSSはこのstyleタグの中にまとめる -->
+  <style>
+    /* 全体の基本設定 */
+    body {
+      font-family: sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* フォーム全体を中央に配置 */
+    .container {
+      max-width: 600px;        /* PCでは横幅を制限 */
+      margin: 40px auto;       /* 上下40px、左右中央 */
+      padding: 20px;
+    }
+
+    /* 各入力項目のまとまり */
+    .form-group {
+      display: flex;
+      flex-direction: column; /* スマホでは縦並び */
+      margin-bottom: 20px;
+    }
+
+    /* ラベル（項目名） */
+    label {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    /* 入力欄共通のデザイン */
+    input,
+    textarea {
+      font-size: 16px;
+      padding: 12px;
+      border: 2px solid #000;
+      border-radius: 20px; /* 角を丸くする */
+      outline: none;
+    }
+
+    /* 要望欄（テキストエリア）の高さ */
+    textarea {
+      min-height: 100px;
+      resize: vertical; /* 縦方向のみサイズ変更可 */
+    }
+
+    /* 送信ボタン */
+    button {
+      width: 150px;
+      margin: 30px auto 0; /* 中央寄せ */
+      padding: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 20px;
+      border: 2px solid #000;
+      background-color: #e0e0e0;
+      cursor: pointer;
+    }
+
+    /* ボタンにマウスを乗せたとき */
+    button:hover {
+      background-color: #cccccc;
+    }
+
+    /* PC画面ではラベルと入力欄を横並びにする */
+    @media (min-width: 768px) {
+      .form-group {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      label {
+        width: 200px; /* ラベルの横幅を固定 */
+        margin-bottom: 0;
+      }
+
+      input,
+      textarea {
+        flex: 1; /* 入力欄を横いっぱいに */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <form>
+
+      <!-- 氏名（カタカナ） -->
+      <div class="form-group">
+        <label for="name">氏名（カタカナ）</label>
+        <input type="text" id="name" name="name" placeholder="コウサカ トモユキ">
+      </div>
+
+      <!-- 電話番号 -->
+      <div class="form-group">
+        <label for="tel">電話</label>
+        <input type="tel" id="tel" name="tel" placeholder="090-1234-5678">
+      </div>
+
+      <!-- メールアドレス -->
+      <div class="form-group">
+        <label for="email">メール</label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com">
+      </div>
+
+      <!-- 日付 -->
+      <div class="form-group">
+        <label for="date">日付</label>
+        <input type="date" id="date" name="date">
+      </div>
+
+      <!-- 時間 -->
+      <div class="form-group">
+        <label for="time">時間</label>
+        <input type="time" id="time" name="time">
+      </div>
+
+      <!-- 要望 -->
+      <div class="form-group">
+        <label for="request">要望（何かあれば）</label>
+        <textarea id="request" name="request"></textarea>
+      </div>
+
+      <!-- 送信ボタン -->
+      <button type="submit">送信</button>
+
+    </form>
+  </div>
+</body>
+</html>
